@@ -1,5 +1,12 @@
 # Daffa Danendra Fairuzza · Developer Portfolio
 
+<a href="https://daffa-portfolio.cloudvea.site/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/portfolio-dark.png">
+    <img src="docs/portfolio-light.png" alt="Daffa Danendra Fairuzza’s portfolio homepage with project links and a downloadable CV" width="100%">
+  </picture>
+</a>
+
 Personal portfolio of an Information Systems student at UIN Sunan Ampel Surabaya, with projects in full-stack development, backend systems, and applied machine learning.
 
 [Visit the portfolio](https://daffa-portfolio.cloudvea.site/) · [Browse projects](https://daffa-portfolio.cloudvea.site/projects) · [Read engineering notes](https://daffa-portfolio.cloudvea.site/writing)
