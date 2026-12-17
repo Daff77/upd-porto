@@ -1,63 +1,48 @@
-# Daffa Danendra Fairuzza — Developer Portfolio
+# Daffa Danendra Fairuzza · Developer Portfolio
 
-Personal developer portfolio for **Daffa Danendra Fairuzza**: Information Systems student at UIN Sunan Ampel Surabaya, aspiring Software Engineer focused on Full-Stack Development with an interest in AI/ML.
+Personal portfolio of an Information Systems student at UIN Sunan Ampel Surabaya, with projects in full-stack development, backend systems, and applied machine learning.
 
-## Project Structure
+[Visit the portfolio](https://daffa-portfolio.cloudvea.site/) · [Browse projects](https://daffa-portfolio.cloudvea.site/projects) · [Read engineering notes](https://daffa-portfolio.cloudvea.site/writing)
 
-```text
-├── content/                  # Editable profile, skills, experience & project data
-│   ├── profile.ts            # Identity, bio, direction, approach & languages
-│   ├── skills.ts             # Categorized technical skills ("used" vs "explored")
-│   ├── experience.ts         # Organizational involvement & education
-│   └── projects.ts           # Featured projects & learning experiments
-├── components/               # Pages and layout components
-│   ├── ui/                   # Reusable UI primitives (Button, Reveal, SectionHeading, Tag)
-│   ├── navigation.tsx        # AppLink & NavigationContext
-│   └── ...
-├── hooks/                    # Custom hooks (usePageMeta)
-├── assets/                   # Fonts, audio, GitHub snapshot, static assets
-├── constants.ts              # Central re-export hub + nav/social config
-├── types.ts                  # TypeScript definitions
-└── App.tsx                   # Routing, theme toggling & smooth scroll shell
+Built with React, TypeScript, Vite, and Tailwind CSS.
+
+## Run locally
+
+Use Node.js 22 or later and run these commands from the repository root.
+
+```sh
+npm ci
+npm run dev
 ```
 
-## Updating Content
+Open [http://localhost:5173](http://localhost:5173), or use the URL printed by Vite. The site runs without environment variables. To enable the optional contact form, copy [`.env.example`](.env.example) to `.env.local` and set `VITE_WEB3FORMS_ACCESS_KEY`.
 
-### Profile, Email & LinkedIn
-Edit `content/profile.ts` to populate `email`, `linkedinUrl`, or `photoUrl` when available.
+## Edit the portfolio
 
-### Public CV and project content
+| To update | Edit |
+| --- | --- |
+| Bio, contact links, CV path, and last updated date | [`content/profile.ts`](content/profile.ts) |
+| Experience, education, and achievements | [`content/experience.ts`](content/experience.ts) |
+| Technologies and skills | [`content/skills.ts`](content/skills.ts) |
+| Projects, case studies, and galleries | [`content/projects.ts`](content/projects.ts) |
+| Engineering notes | [`content/notes.ts`](content/notes.ts) |
 
-- The Download CV buttons use `PROFILE.cvUrl`. Keep the public PDF in `public/` and check that the phone number has been removed before replacing it.
-- Set `PROFILE.updated` to the date of the latest content revision. Add verified achievements in `content/experience.ts` and articles in `content/notes.ts`.
-- The four featured projects include silent screenshot tours in `public/tours/`. Each project's `study` holds its tour path, engineering decisions, commit milestones and optional database relationships. Repository months describe commits, not time worked.
-- The production build generates HTML metadata for each route plus a sitemap and robots file. Serve the route directories before any SPA fallback. Change the origin in `index.html` and update the social image in `public/portfolio.png` if the domain or branding changes.
+Add project screenshots or experiment outputs to [`assets/previews/`](assets/previews/) and import them into the project's `media` array with descriptive alt text. The project page displays a single image at its original aspect ratio and opens the full-size file on click. Multiple images appear in a gallery. Featured projects can link to screenshot tours in [`public/tours/`](public/tours/).
 
-### Project Screenshots
-1. Place image files inside `assets/previews/`.
-2. Import them in `content/projects.ts`.
-3. Add entries to the project's `media` array (`{ src, alt, caption }`). The first item automatically replaces the architectural diagram cover.
+Keep the downloadable CV in [`public/`](public/). Check that the replacement PDF has no private contact details before publishing. Files in `public/` are copied directly to the deployed site.
 
-### Optional Contact Form
-Copy `.env.example` to `.env` and set `VITE_WEB3FORMS_ACCESS_KEY` with a [Web3Forms](https://web3forms.com) access key to enable the message form on the Contact page.
+## Build and deploy
 
-## Scripts
-
-```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build production bundle
+```sh
+npx tsc --noEmit
 npm run build
-
-# Preview production build
 npm run preview
 ```
 
-## Credits & Attribution
-- Portfolio of **Daffa Danendra Fairuzza**
-- Adapted from open-source developer portfolio template by [Anand Krishna (@krishhnahere)](https://instagram.com/krishhnahere)
-- UI inspiration: [Subtle Folio](https://dribbble.com/shots/22110108-Subtle-Folio-Portfolio-Framer-Template) by Nur Praditya
+Deploy the generated `dist/` directory. [`scripts/route-meta.mjs`](scripts/route-meta.mjs) creates route-specific HTML metadata, `sitemap.xml`, and `robots.txt`. Configure the host to serve existing files and route directories before applying any fallback to `index.html`. If the domain changes, update the site URLs in [`index.html`](index.html).
+
+## Credits and license
+
+- Adapted from a developer portfolio template by [Anand Krishna](https://instagram.com/krishhnahere).
+- Design inspiration from [Subtle Folio by Nur Praditya](https://dribbble.com/shots/22110108-Subtle-Folio-Portfolio-Framer-Template).
+- Licensed under the [MIT License](LICENSE).

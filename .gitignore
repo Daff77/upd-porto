@@ -15,6 +15,13 @@ node_modules
 /dist
 /build
 
+# Local references and generated documents
+/referensi/
+/assets/ref/
+/assets/custom/
+/master_profile_daffa_codex.md
+/output/
+
 # Misc
 .DS_Store
 .AppleDouble
