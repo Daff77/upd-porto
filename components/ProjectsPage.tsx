@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { PROJECTS, FEATURED, EXPERIMENTS, PROJECT_FILTERS } from '../constants';
 import { ProjectFilter } from '../types';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -15,6 +16,28 @@ export const ProjectsPage: React.FC = () => {
   );
 
   const [selectedFilter, setSelectedFilter] = useState<'all' | ProjectFilter>('all');
+  const list = useRef<HTMLDivElement>(null);
+
+  function changeFilter(next: typeof selectedFilter) {
+    if (next === selectedFilter) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setSelectedFilter(next);
+      return;
+    }
+    const cards = () => Array.from(list.current!.querySelectorAll<HTMLAnchorElement>('a[href^="/project/"]'));
+    const before = new Map(cards().map(card => [card, card.getBoundingClientRect()]));
+    flushSync(() => setSelectedFilter(next));
+    for (const card of cards()) {
+      const old = before.get(card);
+      const now = card.getBoundingClientRect();
+      const from = old
+        ? { transform: `translate(${old.left - now.left}px, ${old.top - now.top}px)` }
+        : { transform: 'translateY(10px)', opacity: 0 };
+      card.animate([from, { transform: 'none', opacity: 1 }], {
+        duration: 380, easing: 'cubic-bezier(.22, 1, .36, 1)',
+      });
+    }
+  }
 
   const countFor = (filterId: 'all' | ProjectFilter) =>
     filterId === 'all'
@@ -32,7 +55,7 @@ export const ProjectsPage: React.FC = () => {
   }, [selectedFilter]);
 
   return (
-    <div className="space-y-12 md:space-y-16">
+    <div ref={list} className="space-y-12 md:space-y-16">
       {/* Header */}
       <div className="relative">
         <ProjectPendulums />
@@ -60,7 +83,7 @@ export const ProjectsPage: React.FC = () => {
             <button
               key={filter.id}
               type="button"
-              onClick={() => setSelectedFilter(filter.id)}
+              onClick={() => changeFilter(filter.id)}
               aria-pressed={active}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-colors active:scale-[0.98] ${
                 active
@@ -111,7 +134,7 @@ export const ProjectsPage: React.FC = () => {
           </p>
           <button
             type="button"
-            onClick={() => setSelectedFilter('all')}
+            onClick={() => changeFilter('all')}
             className="text-sm font-medium text-accent-green dark:text-dark-accent-green hover:underline"
           >
             Show all

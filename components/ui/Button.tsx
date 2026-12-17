@@ -1,5 +1,6 @@
 import React from 'react';
 import { AppLink } from '../navigation';
+import { pointerEffects } from './pointerEffects';
 
 interface ButtonLinkProps {
   variant?: 'primary' | 'secondary' | 'ghost';
@@ -36,7 +37,7 @@ export const ButtonLink: React.FC<ButtonLinkProps> = ({
       'text-text-secondary dark:text-dark-text-secondary hover:text-text-primary dark:hover:text-dark-text-primary px-3',
   };
 
-  const classes = `${base} ${variants[variant]} ${className}`;
+  const classes = `magnetic ${base} ${variants[variant]} ${className}`;
 
   const content = (
     <>
@@ -56,6 +57,7 @@ export const ButtonLink: React.FC<ButtonLinkProps> = ({
   if (href) {
     return (
       <a
+        {...pointerEffects}
         href={href}
         download={download}
         target={download ? undefined : '_blank'}
@@ -69,7 +71,7 @@ export const ButtonLink: React.FC<ButtonLinkProps> = ({
   }
 
   return (
-    <AppLink to={to ?? '/'} className={classes} onClick={onClick}>
+    <AppLink {...pointerEffects} to={to ?? '/'} className={classes} onClick={onClick}>
       {content}
     </AppLink>
   );

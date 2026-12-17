@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
+import { CommandPalette } from './CommandPalette';
 import { NAV_ITEMS, PROFILE } from '../constants';
 import { AppLink } from './navigation';
 import { SunIcon, MoonIcon } from './icons';
@@ -12,6 +13,25 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ currentPath, theme, toggleTheme }) => {
   const navLinks = NAV_ITEMS.filter((item) => item.id !== 'home');
+  const nav = useRef<HTMLDivElement>(null);
+  const indicator = useRef<HTMLSpanElement>(null);
+
+  function underline(link = nav.current?.querySelector<HTMLAnchorElement>('[aria-current]')) {
+    const line = indicator.current;
+    if (!line) return;
+    line.style.opacity = link ? '1' : '0';
+    if (link) {
+      line.style.width = link.offsetWidth + 'px';
+      line.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+    }
+  }
+
+  useLayoutEffect(() => {
+    underline();
+    const observer = new ResizeObserver(() => underline());
+    observer.observe(nav.current!);
+    return () => observer.disconnect();
+  }, [currentPath]);
 
   const isNavActive = (href: string) => {
     if (href === '/projects') {
@@ -41,37 +61,38 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, theme, toggleTheme 
       </AppLink>
 
       {/* Navigation Links + Theme Switcher */}
-      <nav aria-label="Primary" className="shrink-0 flex items-center gap-2 min-[375px]:gap-4 lg:gap-7">
-        {navLinks.map((item) => {
-          const active = isNavActive(item.href);
-          return (
-            <AppLink
-              key={item.id}
-              to={item.href}
-              aria-current={active ? 'page' : undefined}
-              className={`relative py-1 text-xs min-[375px]:text-[13px] sm:text-sm transition-colors ${
-                active
-                  ? 'text-text-primary dark:text-dark-text-primary font-medium'
-                  : 'text-text-secondary dark:text-dark-text-secondary hover:text-text-primary dark:hover:text-dark-text-primary font-normal'
-              }`}
-            >
-              {item.name}
-              <span
-                aria-hidden="true"
-                className={`absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-accent dark:bg-dark-accent transition-transform duration-[300ms] origin-left ${
-                  active ? 'scale-x-100' : 'scale-x-0'
+      <nav aria-label="Primary" className="flex items-center gap-1 min-[375px]:gap-2 sm:gap-3 lg:gap-5">
+        <div ref={nav} onPointerLeave={() => underline()} onBlur={() => underline()}
+          className="relative flex items-center gap-2 min-[375px]:gap-3 sm:gap-4 lg:gap-7">
+          <span aria-hidden="true" ref={indicator} className="nav-line absolute -bottom-0.5 left-0 h-0.5 rounded-full bg-accent dark:bg-dark-accent" />
+          {navLinks.map((item) => {
+            const active = isNavActive(item.href);
+            return (
+              <AppLink
+                key={item.id}
+                to={item.href}
+                aria-current={active ? 'page' : undefined}
+                onPointerEnter={e => { if (e.pointerType === 'mouse') underline(e.currentTarget); }}
+                onFocus={e => underline(e.currentTarget)}
+                className={`relative py-1 text-xs min-[375px]:text-[13px] sm:text-sm transition-colors ${
+                  active
+                    ? 'text-text-primary dark:text-dark-text-primary font-medium'
+                    : 'text-text-secondary dark:text-dark-text-secondary hover:text-text-primary dark:hover:text-dark-text-primary font-normal'
                 }`}
-              />
-            </AppLink>
-          );
-        })}
+              >
+                {item.name}
+              </AppLink>
+            );
+          })}
+        </div>
+        <CommandPalette toggleTheme={toggleTheme} />
 
         {/* Theme Toggle */}
         <button
           type="button"
           onClick={(e) => toggleTheme(e)}
           aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-          className="w-9 h-9 shrink-0 rounded-xl bg-button-secondary-bg dark:bg-dark-button-secondary-bg border border-border dark:border-dark-border flex items-center justify-center text-text-secondary dark:text-dark-text-secondary hover:text-text-primary dark:hover:text-dark-text-primary active:scale-95 hover:border-text-primary/25 dark:hover:border-white/25"
+          className="w-7 h-8 min-[375px]:w-9 min-[375px]:h-9 shrink-0 rounded-xl bg-button-secondary-bg dark:bg-dark-button-secondary-bg border border-border dark:border-dark-border flex items-center justify-center text-text-secondary dark:text-dark-text-secondary hover:text-text-primary dark:hover:text-dark-text-primary active:scale-95 hover:border-text-primary/25 dark:hover:border-white/25"
           title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
         >
           {theme === 'light' ? (

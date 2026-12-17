@@ -2,6 +2,7 @@ import React from 'react';
 import { NAV_ITEMS, PROFILE } from '../constants';
 import { AppLink } from './navigation';
 import { GithubIcon } from './icons';
+import { Surabaya } from './Surabaya';
 
 export const Footer: React.FC = () => {
   return (
@@ -34,9 +35,12 @@ export const Footer: React.FC = () => {
         </nav>
       </div>
 
-      <p className="font-mono text-xs text-text-secondary/80 dark:text-dark-text-secondary/80">
-        Last updated <time dateTime={PROFILE.updated}>{new Date(PROFILE.updated).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}</time>
-      </p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <p className="font-mono text-xs text-text-secondary/80 dark:text-dark-text-secondary/80">
+          Last updated <time dateTime={PROFILE.updated}>{new Date(PROFILE.updated).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}</time>
+        </p>
+        <Surabaya />
+      </div>
     </footer>
   );
 };

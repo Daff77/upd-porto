@@ -4,6 +4,8 @@ import { BrowserRouter as Router, Routes, Route, useNavigate, useLocation, Navig
 import { useSwipeable } from 'react-swipeable';
 import { useLenis } from 'lenis/react';
 import { Header } from './components/Header';
+import { BackToTop } from './components/BackToTop';
+import './assets/motion.css';
 import { Footer } from './components/Footer';
 import { HomePage } from './components/HomePage';
 import { AboutPage } from './components/AboutPage';
@@ -212,7 +214,7 @@ const AppContent: React.FC = () => {
       const target = e.event.target;
       const isInteractive =
         target instanceof Element &&
-        Boolean(target.closest('input, textarea, select, label, button, a, [role="button"]'));
+        Boolean(target.closest('dialog, input, textarea, select, label, button, a, [role="button"]'));
 
       swipeStartAllowedRef.current = withinMiddle && !isInteractive;
     },
@@ -279,6 +281,7 @@ const AppContent: React.FC = () => {
             <Footer />
           </div>
         </div>
+        <BackToTop />
       </div>
     </NavigationContext.Provider>
   );

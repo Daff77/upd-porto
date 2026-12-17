@@ -6,13 +6,12 @@ import { ButtonLink } from './ui/Button';
 import { SectionHeading } from './ui/SectionHeading';
 import { Reveal } from './ui/Reveal';
 import { ProjectCard } from './ProjectCard';
-import { ProfilePhoto } from './ui/ProfilePhoto';
+import { DeveloperCard, Roles } from './DeveloperCard';
 import { SkillsMatrix } from './SkillsMatrix';
 import { GitHubContributionsGraph } from './GitHubContributionsGraph';
 import { ContactBand } from './ContactBand';
 import { NotesList } from './WritingPage';
 import { GithubIcon, DownloadIcon } from './icons';
-import homePortrait from '../assets/home-portrait.jpeg';
 
 export const HomePage: React.FC = () => {
   usePageMeta(
@@ -32,7 +31,7 @@ export const HomePage: React.FC = () => {
               style={{ '--n': 0 } as React.CSSProperties}
             >
               <div className="xl:hidden">
-                <ProfilePhoto variant="avatar" src={homePortrait} frameReveal />
+                <DeveloperCard compact />
               </div>
               <div className="min-w-0 space-y-0.5">
                 <p className="font-hand text-2xl sm:text-[1.75rem] leading-none text-accent dark:text-dark-accent -rotate-2 origin-left">
@@ -78,7 +77,7 @@ export const HomePage: React.FC = () => {
                 {PROFILE.name}
               </h1>
               <p className="text-base text-text-secondary dark:text-dark-text-secondary">
-                {PROFILE.roles.join(' · ')}
+                <Roles />
               </p>
             </div>
 
@@ -118,7 +117,7 @@ export const HomePage: React.FC = () => {
 
           </div>
           <div className="hidden xl:block">
-            <ProfilePhoto variant="hero" src={homePortrait} frameReveal />
+            <DeveloperCard />
           </div>
         </div>
 

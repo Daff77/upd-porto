@@ -72,10 +72,11 @@ export function CaseStudy({ project }: { project: Project }) {
             {architecture.map((node, i) => (
               <div key={node.label} className="contents">
                 {i > 0 && (
-                  <FiArrowRight
-                    aria-hidden="true"
-                    className="shrink-0 rotate-90 self-center opacity-60 sm:rotate-0"
-                  />
+                  <span aria-hidden="true" data-linked={i === active || i === active + 1}
+                    className="flow-arrow relative shrink-0 rotate-90 self-center sm:rotate-0"
+                    style={{ animationDelay: (i - 1) * 420 + 'ms' }}>
+                    <FiArrowRight size={20} />
+                  </span>
                 )}
                 <button
                   type="button"
@@ -130,7 +131,7 @@ export function ProjectTimeline({ study }: { study: NonNullable<Project['study']
   return (
     <section className="space-y-4">
       <h2 className="font-medium">Repository timeline</h2>
-      <ol className="ml-1 space-y-5 border-l border-border pl-5 dark:border-dark-border">
+      <ol className="scroll-timeline relative ml-1 space-y-5 border-l border-border pl-5 dark:border-dark-border">
         {study.milestones.map(({ when, event }) => (
           <li key={when} className="relative text-sm">
             <span

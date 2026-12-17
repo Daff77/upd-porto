@@ -8,7 +8,7 @@ interface TimelineProps {
 
 export const Timeline: React.FC<TimelineProps> = ({ items }) => {
   return (
-    <ol className="relative border-l border-border dark:border-dark-border ml-1.5 pl-6 space-y-8">
+    <ol className="scroll-timeline relative border-l border-border dark:border-dark-border ml-1.5 pl-6 space-y-8">
       {items.map((item) => (
         <li key={item.id} className="relative space-y-2">
           <span

@@ -4,11 +4,13 @@ import { Project } from '../types';
 interface ProjectCoverProps {
   project: Project;
   variant: 'card' | 'hero';
+  slide?: number;
 }
 
-export const ProjectCover: React.FC<ProjectCoverProps> = ({ project, variant }) => {
-  const firstMedia = project.media?.[0];
-  const recipeMedia = project.id === 'better-life' ? project.media?.[3] : undefined;
+export const ProjectCover: React.FC<ProjectCoverProps> = ({ project, variant, slide = 0 }) => {
+  const firstMedia = project.media?.[slide];
+  const pairedMedia = project.id === 'better-life' && project.media?.length
+    ? project.media[(slide + 3) % project.media.length] : undefined;
   const imageFit =
     project.id === 'pos-cafe' && variant === 'card'
       ? 'object-cover object-top'
@@ -16,7 +18,7 @@ export const ProjectCover: React.FC<ProjectCoverProps> = ({ project, variant }) 
         ? 'object-cover'
         : 'object-contain';
 
-  if (variant === 'card' && firstMedia && recipeMedia) {
+  if (variant === 'card' && firstMedia && pairedMedia) {
     return (
       <div className="relative isolate flex h-full w-full items-start justify-center gap-[4%] overflow-hidden bg-[#e8eae6] pt-[5%] dark:bg-[#252a27]">
         <img
@@ -27,8 +29,8 @@ export const ProjectCover: React.FC<ProjectCoverProps> = ({ project, variant }) 
           className="relative z-10 w-[30%] max-w-[13rem] rounded-[clamp(0.85rem,3vw,1.5rem)] border-[clamp(3px,0.65vw,6px)] border-neutral-900 shadow-xl"
         />
         <img
-          src={recipeMedia.src}
-          alt={recipeMedia.alt}
+          src={pairedMedia.src}
+          alt={pairedMedia.alt}
           width={610}
           height={1356}
           className="mt-[8%] w-[30%] max-w-[13rem] rounded-[clamp(0.85rem,3vw,1.5rem)] border-[clamp(3px,0.65vw,6px)] border-neutral-900 shadow-xl"
