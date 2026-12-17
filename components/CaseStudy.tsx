@@ -1,36 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useState } from 'react';
 import { FiArrowRight, FiBookOpen } from 'react-icons/fi';
 import type { Project } from '../types';
 import { NOTES } from '../content/notes';
 import { AppLink } from './navigation';
-
-export function ReadingProgress() {
-  const bar = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    function update() {
-      const range = document.documentElement.scrollHeight - window.innerHeight;
-      const fraction = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
-      if (bar.current) bar.current.style.transform = `scaleX(${fraction})`;
-    }
-    const resize = new ResizeObserver(update);
-    resize.observe(document.body);
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-    return () => {
-      resize.disconnect();
-      window.removeEventListener('scroll', update);
-    };
-  }, []);
-  return createPortal(
-    <div
-      ref={bar}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left scale-x-0 bg-accent dark:bg-dark-accent"
-    />,
-    document.body,
-  );
-}
 
 const section = 'space-y-5 border-t border-border-subtle pt-8 dark:border-dark-border-subtle';
 const title = 'text-xl font-medium tracking-tight';

@@ -43,6 +43,7 @@ export const ProfilePhoto: React.FC<ProfilePhotoProps> = ({
       >
         <img
           src={src}
+          fetchPriority={variant === 'portrait' ? 'auto' : 'high'}
           alt={PROFILE.name}
           onError={() => setImgError(true)}
           className={`h-full w-full object-cover ${imagePosition} motion-safe:transition-transform motion-safe:duration-[450ms] motion-safe:ease-[var(--ease-out)] motion-safe:group-hover:scale-[1.02]`}

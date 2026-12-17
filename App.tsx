@@ -281,7 +281,7 @@ const AppContent: React.FC = () => {
             <Footer />
           </div>
         </div>
-        <BackToTop />
+        <BackToTop reading={location.pathname.startsWith('/project/') || location.pathname.startsWith('/writing/')} />
       </div>
     </NavigationContext.Provider>
   );

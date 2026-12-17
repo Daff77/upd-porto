@@ -206,16 +206,8 @@ export const GitHubContributionsGraph: React.FC = () => {
           {status === 'loading' ? (
             <div
               aria-hidden="true"
-              className="grid grid-flow-col grid-rows-7 gap-[3px] sm:gap-[4px] w-full min-w-[680px]"
-              style={{ gridTemplateColumns: 'repeat(53, minmax(0, 1fr))' }}
-            >
-              {Array.from({ length: 53 * 7 }, (_, index) => (
-                <span
-                  key={`skeleton-${index}`}
-                  className="aspect-square rounded-[3px] sm:rounded-[4px] bg-card-hover dark:bg-dark-card motion-safe:animate-[pulse_3s_cubic-bezier(0.4,0,0.6,1)_infinite]"
-                />
-              ))}
-            </div>
+              className="aspect-[53/7] w-full min-w-[680px] rounded-md bg-card-hover dark:bg-dark-card"
+            />
           ) : (
             <div
               aria-label={`GitHub contribution graph for ${username}`}

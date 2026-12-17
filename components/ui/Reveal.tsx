@@ -5,6 +5,8 @@ interface RevealProps {
   as?: 'div' | 'section' | 'article';
   className?: string;
   delay?: number;
+  /** Mount expensive content near the viewport. The wrapper must reserve its height. */
+  defer?: boolean;
 }
 
 export const Reveal: React.FC<RevealProps> = ({
@@ -12,38 +14,42 @@ export const Reveal: React.FC<RevealProps> = ({
   as: Tag = 'div',
   className = '',
   delay = 0,
+  defer = false,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [mounted, setMounted] = useState(!defer);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    if (
-      typeof window === 'undefined' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      !('IntersectionObserver' in window)
-    ) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!('IntersectionObserver' in window) || (reduced && !defer)) {
+      setMounted(true);
       setIsVisible(true);
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
+    const reveal = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setIsVisible(true);
+      reveal.disconnect();
+    }, { threshold: 0.15 });
+    const preload = defer && new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setMounted(true);
+      if (reduced) setIsVisible(true);
+      else reveal.observe(el);
+    }, { rootMargin: '400px 0px' });
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    (preload || reveal).observe(el);
+    return () => {
+      if (preload) preload.disconnect();
+      reveal.disconnect();
+    };
+  }, [defer]);
 
   const sharedProps = {
     ref: ref as React.RefObject<never>,
@@ -51,7 +57,5 @@ export const Reveal: React.FC<RevealProps> = ({
     style: delay ? { transitionDelay: `${delay}ms` } : undefined,
   };
 
-  if (Tag === 'section') return <section {...sharedProps}>{children}</section>;
-  if (Tag === 'article') return <article {...sharedProps}>{children}</article>;
-  return <div {...sharedProps}>{children}</div>;
+  return <Tag {...sharedProps}>{mounted && children}</Tag>;
 };

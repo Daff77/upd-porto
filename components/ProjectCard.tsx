@@ -60,7 +60,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         onClick={e => { if (swiped.current && e.detail) e.preventDefault(); }}
         id={`project-card-${project.id}`} style={{ viewTransitionName: `var(--project-media-${project.id}, none)` }}
         className="preview-frame glare relative isolate w-full touch-pan-y aspect-[16/10] rounded-2xl overflow-hidden border border-border-subtle dark:border-dark-border-subtle bg-button-secondary-bg dark:bg-dark-card">
-        <Reveal className="h-full w-full">
+        <Reveal defer className="h-full w-full">
           <div className="project-spotlight-preview h-full w-full">
             <div key={slide} className="preview-slide h-full w-full">
               <ProjectCover project={project} variant="card" slide={slide} />

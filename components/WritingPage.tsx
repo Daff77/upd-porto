@@ -4,7 +4,6 @@ import { NOTES } from '../content/notes';
 import { getProject } from '../content/projects';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { AppLink } from './navigation';
-import { ReadingProgress } from './CaseStudy';
 
 const heading =
   'max-w-[22ch] text-balance font-display text-[clamp(2rem,5vw,3.5rem)] font-medium leading-[1.08] tracking-tight';
@@ -54,7 +53,6 @@ export function WritingPage() {
     );
   return (
     <article className="mx-auto max-w-[68ch] space-y-10">
-      <ReadingProgress />
       <AppLink to="/writing" className="inline-flex items-center gap-2 text-sm hover:underline">
         <FiArrowLeft /> All notes
       </AppLink>

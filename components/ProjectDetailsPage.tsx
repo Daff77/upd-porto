@@ -3,7 +3,7 @@ import { useLocation, useParams } from 'react-router-dom';
 import { PROJECTS, getProject } from '../constants';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { AppLink } from './navigation';
-import { CaseStudy, ProjectTimeline, ReadingProgress } from './CaseStudy';
+import { CaseStudy, ProjectTimeline } from './CaseStudy';
 import { NOTES } from '../content/notes';
 import { ProjectCover } from './ProjectCover';
 import { ProjectPreview } from './ProjectPreview';
@@ -53,7 +53,6 @@ export const ProjectDetailsPage: React.FC = () => {
 
   return (
     <article className="space-y-12 md:space-y-16">
-      <ReadingProgress />
       {/* Top Breadcrumb */}
       <div className="rise-in flex items-center justify-between gap-4" style={{ '--n': 0 } as React.CSSProperties}>
         <AppLink

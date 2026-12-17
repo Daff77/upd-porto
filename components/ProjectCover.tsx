@@ -23,6 +23,8 @@ export const ProjectCover: React.FC<ProjectCoverProps> = ({ project, variant, sl
       <div className="relative isolate flex h-full w-full items-start justify-center gap-[4%] overflow-hidden bg-[#e8eae6] pt-[5%] dark:bg-[#252a27]">
         <img
           src={firstMedia.src}
+          decoding="async"
+          fetchPriority="low"
           alt={firstMedia.alt}
           width={610}
           height={1356}
@@ -30,6 +32,8 @@ export const ProjectCover: React.FC<ProjectCoverProps> = ({ project, variant, sl
         />
         <img
           src={pairedMedia.src}
+          decoding="async"
+          fetchPriority="low"
           alt={pairedMedia.alt}
           width={610}
           height={1356}
@@ -43,6 +47,8 @@ export const ProjectCover: React.FC<ProjectCoverProps> = ({ project, variant, sl
     return (
       <img
         src={firstMedia.src}
+        decoding="async"
+        fetchPriority={variant === 'card' ? 'low' : 'auto'}
         alt={firstMedia.alt}
         className={`w-full h-full ${imageFit}`}
       />

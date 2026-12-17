@@ -40,12 +40,9 @@ export function CommandPalette({ toggleTheme }: { toggleTheme: () => void }) {
   }, [index, query]);
 
   const trigger = (
-    <button type="button" onClick={open} aria-label="Open command palette" title="Search (Ctrl / ⌘ + K)"
-      aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" className="flex h-8 w-7 items-center justify-center gap-2 hover:text-accent sm:w-9 lg:w-auto">
+    <button type="button" onClick={open} aria-label="Open command palette"
+      aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" className="flex h-8 w-7 items-center justify-center hover:text-accent sm:w-9">
       <FiSearch aria-hidden="true" size={17} />
-      <kbd className="hidden rounded border border-border px-1.5 py-0.5 text-[11px] dark:border-dark-border lg:block">
-        {/Mac/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}
-      </kbd>
     </button>
   );
   if (!isOpen) return trigger;
@@ -123,7 +120,6 @@ export function CommandPalette({ toggleTheme }: { toggleTheme: () => void }) {
             ))}
           </ul>
           {!commands.length && <p className="px-5 pb-4" role="status">No matches found.</p>}
-          <p className="hidden border-t border-border p-4 text-xs opacity-75 dark:border-dark-border sm:block">↑ ↓ Navigate · Enter Select · Esc Close</p>
         </div>
       </dialog>
     </>

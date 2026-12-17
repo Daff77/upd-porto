@@ -6,7 +6,7 @@ import { ButtonLink } from './ui/Button';
 import { SectionHeading } from './ui/SectionHeading';
 import { Reveal } from './ui/Reveal';
 import { ProjectCard } from './ProjectCard';
-import { DeveloperCard, Roles } from './DeveloperCard';
+import { DeveloperCard } from './DeveloperCard';
 import { SkillsMatrix } from './SkillsMatrix';
 import { GitHubContributionsGraph } from './GitHubContributionsGraph';
 import { ContactBand } from './ContactBand';
@@ -77,7 +77,7 @@ export const HomePage: React.FC = () => {
                 {PROFILE.name}
               </h1>
               <p className="text-base text-text-secondary dark:text-dark-text-secondary">
-                <Roles />
+                {PROFILE.roles.join(' · ')}
               </p>
             </div>
 
@@ -225,7 +225,7 @@ export const HomePage: React.FC = () => {
           title="GitHub contributions"
         />
 
-        <Reveal>
+        <Reveal defer className="min-h-[220px] xl:min-h-[255px]">
           <GitHubContributionsGraph />
         </Reveal>
       </section>
