@@ -212,7 +212,7 @@ export const GitHubContributionsGraph: React.FC = () => {
               {Array.from({ length: 53 * 7 }, (_, index) => (
                 <span
                   key={`skeleton-${index}`}
-                  className="aspect-square rounded-[3px] sm:rounded-[4px] bg-card-hover dark:bg-dark-card animate-[pulse_3s_cubic-bezier(0.4,0,0.6,1)_infinite]"
+                  className="aspect-square rounded-[3px] sm:rounded-[4px] bg-card-hover dark:bg-dark-card motion-safe:animate-[pulse_3s_cubic-bezier(0.4,0,0.6,1)_infinite]"
                 />
               ))}
             </div>
@@ -226,11 +226,14 @@ export const GitHubContributionsGraph: React.FC = () => {
               {Array.from({ length: firstWeekday }, (_, index) => (
                 <span key={`offset-${index}`} aria-hidden="true" />
               ))}
-              {days.map((day) => {
+              {days.map((day, index) => {
                 const isActive = tooltip?.day.date === day.date;
+                const week = Math.floor((firstWeekday + index) / 7);
                 return (
                   <span
                     key={day.date}
+                    data-contribution={day.level > 0 ? '' : undefined}
+                    style={day.level > 0 ? { animationDelay: `${week * 10}ms` } : undefined}
                     tabIndex={0}
                     aria-label={`${day.count} ${
                       day.count === 1 ? 'contribution' : 'contributions'
@@ -238,7 +241,7 @@ export const GitHubContributionsGraph: React.FC = () => {
                     onMouseEnter={(e) => showTooltipForCell(e.currentTarget, day)}
                     onFocus={(e) => showTooltipForCell(e.currentTarget, day)}
                     onBlur={() => setTooltip(null)}
-                    className={`aspect-square rounded-[3px] sm:rounded-[4px] transition-transform duration-[150ms] hover:scale-110 focus-visible:outline-none ${
+                    className={`aspect-square rounded-[3px] sm:rounded-[4px] transition-transform duration-[150ms] motion-safe:hover:scale-110 focus-visible:outline-none ${
                       colorByLevel[day.level]
                     } ${
                       isActive

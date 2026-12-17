@@ -36,7 +36,25 @@ export const HomePage: React.FC = () => {
               </div>
               <div className="min-w-0 space-y-0.5">
                 <p className="font-hand text-2xl sm:text-[1.75rem] leading-none text-accent dark:text-dark-accent -rotate-2 origin-left">
-                  Hi, I&apos;m Daffa.
+                  Hi, I&apos;m{' '}
+                  <span className="relative inline-block">
+                    Daffa.
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 84 10"
+                      className="pointer-events-none absolute -bottom-1.5 left-0 w-full overflow-visible"
+                    >
+                      <path
+                        className="signature-stroke"
+                        d="M1 7 Q32 0 80 3 Q86 4 76 5 L56 8"
+                        pathLength="1"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>
                 </p>
                 <p className="inline-flex items-center gap-2 text-xs sm:text-sm text-text-secondary dark:text-dark-text-secondary">
                   <span

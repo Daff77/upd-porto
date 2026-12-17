@@ -1,3 +1,33 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@media (prefers-reduced-motion: no-preference) {
+  .signature-stroke {
+    stroke-dasharray: 1;
+    animation: sign-name 540ms cubic-bezier(0.4, 0, 0.2, 1) 360ms backwards;
+  }
+
+  .reveal.is-visible [data-contribution] {
+    animation: contribution-in 260ms var(--ease-out) backwards;
+  }
+
+  .architecture-detail {
+    animation: detail-in 220ms var(--ease-out);
+  }
+}
+
+@keyframes sign-name {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes contribution-in {
+  from { opacity: 0.15; scale: 0.75; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes detail-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

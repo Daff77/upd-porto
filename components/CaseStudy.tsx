@@ -89,9 +89,11 @@ export function CaseStudy({ project }: { project: Project }) {
               </div>
             ))}
           </div>
-          <div className="space-y-1 p-5" aria-live="polite">
-            <h3 className="font-medium">{current.label}</h3>
-            <p className={body}>{current.description}</p>
+          <div className="p-5" aria-live="polite" aria-atomic="true">
+            <div key={current.label} className="architecture-detail space-y-1">
+              <h3 className="font-medium">{current.label}</h3>
+              <p className={body}>{current.description}</p>
+            </div>
           </div>
         </div>
         {study.schema && (
