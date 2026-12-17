@@ -27,10 +27,10 @@ interface TooltipState {
 
 const colorByLevel = [
   'bg-[#F2F1EF] dark:bg-white/10',
-  'bg-[#E4D5CB] dark:bg-[#4A3728]',
-  'bg-[#ECA178] dark:bg-[#8B4D2B]',
-  'bg-[#F57E3F] dark:bg-[#D15916]',
-  'bg-[#FF6308] dark:bg-[#FF7A2E]',
+  'bg-[#9BE9A8] dark:bg-[#0E4429]',
+  'bg-[#40C463] dark:bg-[#006D32]',
+  'bg-[#30A14E] dark:bg-[#26A641]',
+  'bg-[#216E39] dark:bg-[#39D353]',
 ] as const;
 
 const dateFormat = new Intl.DateTimeFormat('en-US', {
