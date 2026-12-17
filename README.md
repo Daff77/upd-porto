@@ -47,9 +47,3 @@ npm run preview
 ```
 
 Deploy the generated `dist/` directory. [`scripts/route-meta.mjs`](scripts/route-meta.mjs) creates route-specific HTML metadata, `sitemap.xml`, and `robots.txt`. Configure the host to serve existing files and route directories before applying any fallback to `index.html`. If the domain changes, update the site URLs in [`index.html`](index.html).
-
-## Credits and license
-
-- Adapted from a developer portfolio template by [Anand Krishna](https://instagram.com/krishhnahere).
-- Design inspiration from [Subtle Folio by Nur Praditya](https://dribbble.com/shots/22110108-Subtle-Folio-Portfolio-Framer-Template).
-- Licensed under the [MIT License](LICENSE).
