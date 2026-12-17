@@ -5,8 +5,8 @@ export const PROFILE = {
   shortName: 'Daffa',
   initials: 'DF',
   roles: ['Information Systems Student', 'Aspiring Software Engineer', 'Full-Stack Development'],
-  headline: 'Building web and mobile applications across the stack: interface, API, and database.',
-  intro: "I'm an Information Systems student at UIN Sunan Ampel Surabaya, focused on full-stack development. I learn by building: a mobile app backed by its own API and database, a desktop system on PostgreSQL, and explorations in backend process management and video processing, with a growing interest in bringing AI/ML into real software.",
+  headline: 'I build web and mobile apps, from the interface to the API and database.',
+  intro: "I'm an Information Systems student at UIN Sunan Ampel Surabaya, focused on full-stack development. I built nutrition analytics for Better Life, worked on a café checkout system with three teammates, and integrated object detection into CamHUB.",
   availability: 'Open to software engineering internships & collaboration',
   location: 'Surabaya, Indonesia',
   timezone: 'UTC+7',
@@ -16,9 +16,11 @@ export const PROFILE = {
   degree: "Bachelor's (S1)",
   githubUsername: 'Daff77',
   githubUrl: 'https://github.com/Daff77',
-  email: '' as string,
+  email: 'daffa.fairuzza@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/daffadf/',
   photoUrl: profilePhoto,
+  cvUrl: '/Daffa-Danendra-Fairuzza-CV.pdf',
+  updated: '2026-12-17',
 };
 
 export const CURRENT_FOCUS = [

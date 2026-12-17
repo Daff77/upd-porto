@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PROFILE, WEB3FORMS_ACCESS_KEY } from '../constants';
+import { ButtonLink } from './ui/Button';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { GithubIcon, LinkedinIcon, EnvelopeIcon, ArrowTopRightOnSquareIcon } from './icons';
 
@@ -20,13 +21,14 @@ export const HireMePage: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
 
-  const handleCopyEmail = () => {
-    if (navigator.clipboard && PROFILE.email) {
-      navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('failed');
     }
   };
 
@@ -176,8 +178,9 @@ export const HireMePage: React.FC = () => {
                   onClick={handleCopyEmail}
                   className="px-3 py-1.5 rounded-lg text-xs font-mono bg-button-secondary-bg dark:bg-dark-button-secondary-bg border border-border-subtle dark:border-dark-border-subtle hover:border-accent-green/50 text-text-primary dark:text-dark-text-primary transition-colors"
                 >
-                  {copied ? 'Copied' : 'Copy email'}
+                  <span aria-live="polite">{copyStatus === 'copied' ? 'Copied' : 'Copy email'}</span>
                 </button>
+                {copyStatus === 'failed' && <p role="status" className="text-sm">Select the email address and copy it manually.</p>}
               </div>
             )}
 
@@ -210,6 +213,8 @@ export const HireMePage: React.FC = () => {
               </a>
             )}
           </div>
+
+          <ButtonLink href={PROFILE.cvUrl} download variant="secondary">Download CV</ButtonLink>
 
           {hasBothMissing && (
             <p className="text-sm text-text-secondary dark:text-dark-text-secondary">

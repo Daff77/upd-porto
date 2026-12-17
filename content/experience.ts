@@ -3,10 +3,19 @@ import { ExperienceItem, EducationItem } from '../types';
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'hima-kominfo',
-    organization: 'Hima Kominfo',
+    organization: 'HIMAPROSIF UINSA',
     role: 'Website Development Division',
     type: 'Student organization',
-    description: "Part of the website development division, supporting the organization's digital needs around building and maintaining its website.",
+    period: '2025 – Present',
+    description: 'Maintain the WordPress site with a teammate, updating registration, committee profiles and announcements in Elementor.',
+  },
+  {
+    id: 'spark',
+    organization: 'SPARK Community',
+    role: 'Software Division',
+    type: 'Community',
+    period: '2025',
+    description: 'Developed the Smart Waste dashboard page with other members of the software division.',
   },
   {
     id: 'proksi-2025',
@@ -19,17 +28,23 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'commit',
     organization: 'UINSA × UiTM COMMIT',
-    role: 'Member, Publication, Documentation & Design',
+    role: 'Member, Publication, Decoration & Documentation',
     type: 'Collaboration program',
-    description: "Supported the program's publication, documentation, and design needs.",
+    period: '2025',
+    description: 'Designed publicity materials and certificates and documented the event in photos and video.',
   },
   {
     id: 'prisma',
     organization: 'PRISMA UINSA',
     role: 'Member, Finance',
     type: 'Student organization',
-    description: "Took part in the finance division, supporting administrative and financial needs for the organization's activities.",
+    period: '2025',
+    description: 'Explored sponsorship opportunities and helped manage the event budget and financial records.',
   },
+];
+
+export const CREDENTIALS: { title: string; issuer: string; year: string; url?: string }[] = [
+  { title: 'Silver medal · RAPID-MIND, World Youth Invention and Innovation Award', issuer: 'University Social Sciences · IYSA and Universitas Brawijaya', year: '2026', url: '/project/rapidmind' },
 ];
 
 export const EDUCATION: EducationItem[] = [
@@ -37,7 +52,7 @@ export const EDUCATION: EducationItem[] = [
     id: 'uinsa',
     institution: 'UIN Sunan Ampel Surabaya',
     credential: "Bachelor's in Information Systems",
-    detail: 'Faculty of Science and Technology',
+    detail: 'Faculty of Science and Technology · 2024 – Present · GPA 3.74/4.00',
     areas: [
       {
         title: 'Programming & app development',

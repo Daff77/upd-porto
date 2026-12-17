@@ -29,6 +29,7 @@ export interface ProjectLink {
 export interface ArchitectureNode {
   label: string;
   detail?: string;
+  description?: string;
 }
 
 export interface FeatureGroup {
@@ -56,6 +57,14 @@ export interface Project {
   problem?: string;
   goal?: string;
   architecture: ArchitectureNode[];
+  study?: {
+    challenge: string;
+    solution: string;
+    result: string;
+    milestones: { when: string; event: string }[];
+    schema?: [string, string, string][];
+    tour: string;
+  };
   stack: string[];
   features: FeatureGroup[];
   contribution?: string[];

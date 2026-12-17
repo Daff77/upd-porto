@@ -26,8 +26,15 @@ Personal developer portfolio for **Daffa Danendra Fairuzza**: Information System
 ### Profile, Email & LinkedIn
 Edit `content/profile.ts` to populate `email`, `linkedinUrl`, or `photoUrl` when available.
 
+### Public CV and project content
+
+- The Download CV buttons use `PROFILE.cvUrl`. Keep the public PDF in `public/` and check that the phone number has been removed before replacing it.
+- Set `PROFILE.updated` to the date of the latest content revision. Add verified achievements in `content/experience.ts` and articles in `content/notes.ts`.
+- The four featured projects include silent screenshot tours in `public/tours/`. Each project's `study` holds its tour path, engineering decisions, commit milestones and optional database relationships. Repository months describe commits, not time worked.
+- The production build generates HTML metadata for each route plus a sitemap and robots file. Serve the route directories before any SPA fallback. Change the origin in `index.html` and update the social image in `public/portfolio.png` if the domain or branding changes.
+
 ### Project Screenshots
-1. Place image files inside `assets/projects/`.
+1. Place image files inside `assets/previews/`.
 2. Import them in `content/projects.ts`.
 3. Add entries to the project's `media` array (`{ src, alt, caption }`). The first item automatically replaces the architectural diagram cover.
 

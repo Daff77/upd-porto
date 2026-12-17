@@ -9,6 +9,7 @@ import { HomePage } from './components/HomePage';
 import { AboutPage } from './components/AboutPage';
 import { ProjectsPage } from './components/ProjectsPage';
 import { ProjectDetailsPage } from './components/ProjectDetailsPage';
+import { WritingPage } from './components/WritingPage';
 import { HireMePage } from './components/HireMePage';
 import { NavigationContext } from './components/navigation';
 import { ButtonLink } from './components/ui/Button';
@@ -191,7 +192,7 @@ const AppContent: React.FC = () => {
   );
 
   // Swipe navigation tabs
-  const menuTabs = ['/', '/about', '/projects', '/contact'];
+  const menuTabs = ['/', '/about', '/projects', '/writing', '/contact'];
   const currentTabIdx = menuTabs.indexOf(location.pathname);
   const swipeStartAllowedRef = useRef(true);
 
@@ -261,6 +262,7 @@ const AppContent: React.FC = () => {
               <Route path="/about" element={<AboutPage />} />
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/project/:projectId" element={<ProjectDetailsPage />} />
+              <Route path="/writing/:slug?" element={<WritingPage />} />
               <Route path="/contact" element={<HireMePage />} />
 
               {/* Redirects */}

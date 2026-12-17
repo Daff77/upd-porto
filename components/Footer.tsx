@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
       </div>
 
       <p className="font-mono text-xs text-text-secondary/80 dark:text-dark-text-secondary/80">
-        Built with React, Vite &amp; Tailwind CSS
+        Last updated <time dateTime={PROFILE.updated}>{new Date(PROFILE.updated).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}</time>
       </p>
     </footer>
   );

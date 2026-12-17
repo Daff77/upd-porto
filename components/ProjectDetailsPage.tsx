@@ -3,6 +3,8 @@ import { useLocation, useParams } from 'react-router-dom';
 import { PROJECTS, getProject } from '../constants';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { AppLink } from './navigation';
+import { CaseStudy, ProjectTimeline, ReadingProgress } from './CaseStudy';
+import { NOTES } from '../content/notes';
 import { ProjectCover } from './ProjectCover';
 import { ProjectPreview } from './ProjectPreview';
 import { PhonePreview } from './PhonePreview';
@@ -46,10 +48,12 @@ export const ProjectDetailsPage: React.FC = () => {
   const prevProject = PROJECTS[(activeIndex - 1 + PROJECTS.length) % PROJECTS.length];
   const nextProject = PROJECTS[(activeIndex + 1) % PROJECTS.length];
   const betterLifeScreen = project.id === 'better-life' ? project.media?.[0] : undefined;
+  const note = NOTES.find(item => item.project === project.id);
   const repository = project.links.find((link) => link.kind === 'repo');
 
   return (
     <article className="space-y-12 md:space-y-16">
+      <ReadingProgress />
       {/* Top Breadcrumb */}
       <div className="rise-in flex items-center justify-between gap-4" style={{ '--n': 0 } as React.CSSProperties}>
         <AppLink
@@ -90,13 +94,13 @@ export const ProjectDetailsPage: React.FC = () => {
               </a>
             </div>
           </div>
-          <PhonePreview slides={project.media ?? []} transitionName={`var(--project-media-${project.id}, none)`} />
+          <PhonePreview tour={project.study?.tour} slides={project.media ?? []} transitionName={`var(--project-media-${project.id}, none)`} />
         </header>
       ) : (
       <header className="rise-in space-y-6" style={{ '--n': 1 } as React.CSSProperties}>
         <div className="space-y-3 max-w-3xl">
           <p className="text-sm text-text-secondary dark:text-dark-text-secondary">
-            {[project.category, project.context].filter(Boolean).join(' · ')}
+            {project.category}
           </p>
           <h1 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-medium tracking-tight leading-[1.06] text-text-primary dark:text-dark-text-primary">
             {project.name}
@@ -161,7 +165,7 @@ export const ProjectDetailsPage: React.FC = () => {
       )}
 
       {/* Main Content + Aside */}
-      <div className="rise-in grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-12 items-start" style={{ '--n': 3 } as React.CSSProperties}>
+      <div className="rise-in grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-12 items-start" style={{ '--n': 3 } as React.CSSProperties}>
         {/* Main column */}
         <div className="space-y-10 min-w-0">
           {/* Overview */}
@@ -177,7 +181,7 @@ export const ProjectDetailsPage: React.FC = () => {
           </section>
 
           {/* Problem & Goal */}
-          {(project.problem || project.goal) && (
+          {project.study ? <CaseStudy project={project} /> : (project.problem || project.goal) && (
             <section className="pt-8 border-t border-border-subtle dark:border-dark-border-subtle space-y-5">
               <h2 className="font-display text-xl font-medium tracking-tight text-text-primary dark:text-dark-text-primary">
                 Problem &amp; goal
@@ -321,32 +325,34 @@ export const ProjectDetailsPage: React.FC = () => {
             )}
           </div>
 
-          {/* Architecture */}
-          <div className="space-y-3">
-            <h2 className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-text-secondary dark:text-dark-text-secondary">
-              <FiGitBranch aria-hidden="true" className="h-4 w-4 shrink-0" />
-              Architecture
-            </h2>
-            <ol className="space-y-3">
-              {project.architecture.map((node, idx) => (
-                <li key={node.label} className="flex items-baseline gap-3 text-sm">
-                  <span className="font-mono text-xs text-accent-green dark:text-dark-accent-green shrink-0">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <div>
-                    <div className="font-medium text-text-primary dark:text-dark-text-primary">
-                      {node.label}
-                    </div>
-                    {node.detail && (
-                      <div className="font-mono text-xs text-text-secondary dark:text-dark-text-secondary">
-                        {node.detail}
+          {project.study ? <ProjectTimeline study={project.study} /> : (
+            <div className="space-y-3">
+              <h2 className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-text-secondary dark:text-dark-text-secondary">
+                <FiGitBranch aria-hidden="true" className="h-4 w-4 shrink-0" />
+                Architecture
+              </h2>
+              <ol className="space-y-3">
+                {project.architecture.map((node, idx) => (
+                  <li key={node.label} className="flex items-baseline gap-3 text-sm">
+                    <span className="font-mono text-xs text-accent-green dark:text-dark-accent-green shrink-0">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <div>
+                      <div className="font-medium text-text-primary dark:text-dark-text-primary">
+                        {node.label}
                       </div>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
+                      {node.detail && (
+                        <div className="font-mono text-xs text-text-secondary dark:text-dark-text-secondary">
+                          {node.detail}
+                        </div>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+          {note && !project.study && <AppLink to={`/writing/${note.slug}`} className="block underline underline-offset-4">{note.title}</AppLink>}
 
           {/* Links */}
           <div className="space-y-3">

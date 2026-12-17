@@ -17,7 +17,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, theme, toggleTheme 
     if (href === '/projects') {
       return currentPath === '/projects' || currentPath.startsWith('/project/');
     }
-    return currentPath === href;
+    return currentPath === href || currentPath.startsWith(href + '/');
   };
 
   return (
@@ -29,7 +29,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, theme, toggleTheme 
         aria-label={`${PROFILE.name} · Home`}
       >
         <img src={brandLogo} alt="" width={36} height={36} className="h-9 w-9 shrink-0 motion-safe:transition-transform motion-safe:group-hover:scale-105" />
-        <div className="flex flex-col min-w-0">
+        <div className="hidden min-[480px]:flex flex-col min-w-0">
           <span className="text-[14px] sm:text-[15px] leading-tight font-semibold text-text-primary dark:text-dark-text-primary tracking-tight truncate">
             <span className="hidden sm:inline">{PROFILE.name}</span>
             <span className="sm:hidden">{PROFILE.shortName}</span>
@@ -41,7 +41,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, theme, toggleTheme 
       </AppLink>
 
       {/* Navigation Links + Theme Switcher */}
-      <nav aria-label="Primary" className="shrink-0 flex items-center gap-3 sm:gap-7">
+      <nav aria-label="Primary" className="shrink-0 flex items-center gap-2 min-[375px]:gap-4 lg:gap-7">
         {navLinks.map((item) => {
           const active = isNavActive(item.href);
           return (
@@ -49,7 +49,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, theme, toggleTheme 
               key={item.id}
               to={item.href}
               aria-current={active ? 'page' : undefined}
-              className={`relative py-1 text-[13px] sm:text-sm transition-colors ${
+              className={`relative py-1 text-xs min-[375px]:text-[13px] sm:text-sm transition-colors ${
                 active
                   ? 'text-text-primary dark:text-dark-text-primary font-medium'
                   : 'text-text-secondary dark:text-dark-text-secondary hover:text-text-primary dark:hover:text-dark-text-primary font-normal'

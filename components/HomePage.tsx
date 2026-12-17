@@ -10,7 +10,8 @@ import { ProfilePhoto } from './ui/ProfilePhoto';
 import { SkillsMatrix } from './SkillsMatrix';
 import { GitHubContributionsGraph } from './GitHubContributionsGraph';
 import { ContactBand } from './ContactBand';
-import { GithubIcon } from './icons';
+import { NotesList } from './WritingPage';
+import { GithubIcon, DownloadIcon } from './icons';
 import homePortrait from '../assets/home-portrait.jpeg';
 
 export const HomePage: React.FC = () => {
@@ -84,9 +85,10 @@ export const HomePage: React.FC = () => {
               <ButtonLink to="/projects" variant="primary" arrow>
                 View projects
               </ButtonLink>
-              <ButtonLink to="/about" variant="secondary">
-                About me
+              <ButtonLink href={PROFILE.cvUrl} download variant="secondary" icon={<DownloadIcon aria-hidden="true" />}>
+                Download CV
               </ButtonLink>
+              <ButtonLink to="/about" variant="ghost">About me</ButtonLink>
               <ButtonLink
                 href={PROFILE.githubUrl}
                 variant="ghost"
@@ -136,7 +138,7 @@ export const HomePage: React.FC = () => {
         <SectionHeading
           id="selected-work-heading"
           title="Projects I've built and explored"
-          description="From a full-stack mobile app to backend tooling and video processing. Each project is labelled with its real stage."
+          description="Explore the screens, architecture and technical decisions behind each project."
           action={
             <AppLink
               to="/projects"
@@ -191,6 +193,12 @@ export const HomePage: React.FC = () => {
         />
 
         <SkillsMatrix compact />
+      </section>
+
+      <section aria-labelledby="notes-heading">
+        <SectionHeading id="notes-heading" title="Engineering notes"
+          action={<AppLink to="/writing" className="text-sm hover:underline">All notes &rarr;</AppLink>} />
+        <NotesList limit={2} />
       </section>
 
       {/* Activity */}

@@ -5,6 +5,7 @@ interface ButtonLinkProps {
   variant?: 'primary' | 'secondary' | 'ghost';
   to?: string;
   href?: string;
+  download?: boolean;
   arrow?: boolean;
   icon?: React.ReactNode;
   children: React.ReactNode;
@@ -16,6 +17,7 @@ export const ButtonLink: React.FC<ButtonLinkProps> = ({
   variant = 'primary',
   to,
   href,
+  download,
   arrow = false,
   icon,
   children,
@@ -55,7 +57,8 @@ export const ButtonLink: React.FC<ButtonLinkProps> = ({
     return (
       <a
         href={href}
-        target="_blank"
+        download={download}
+        target={download ? undefined : '_blank'}
         rel="noopener noreferrer"
         className={classes}
         onClick={onClick}

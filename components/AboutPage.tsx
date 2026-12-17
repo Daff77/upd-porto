@@ -7,6 +7,7 @@ import {
   LANGUAGES,
   EXPERIENCES,
   EDUCATION,
+  CREDENTIALS,
 } from '../constants';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { SectionHeading } from './ui/SectionHeading';
@@ -205,6 +206,18 @@ export const AboutPage: React.FC = () => {
 
         <Timeline items={EXPERIENCES} />
       </Reveal>
+
+      {CREDENTIALS.length > 0 && (
+        <section className="space-y-6">
+          <SectionHeading title="Achievements" />
+          {CREDENTIALS.map(({ title, issuer, year, url }) => (
+            <div key={title}>
+              <h3 className="font-medium">{url ? <a href={url} className="underline">{title}</a> : title}</h3>
+              <p className="text-sm text-text-secondary dark:text-dark-text-secondary">{issuer} · {year}</p>
+            </div>
+          ))}
+        </section>
+      )}
 
       {/* Education */}
       <Reveal as="section" aria-labelledby="education-heading" className="space-y-8">

@@ -1,6 +1,7 @@
 import { NavItem, SocialLink } from './types';
 import {
   HomeIcon,
+  FiBookOpen,
   UserIcon,
   Squares2X2Icon,
   EnvelopeIcon,
@@ -19,6 +20,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'home', name: 'Home', href: '/', icon: HomeIcon },
   { id: 'about', name: 'About', href: '/about', icon: UserIcon },
   { id: 'projects', name: 'Projects', href: '/projects', icon: Squares2X2Icon },
+  { id: 'writing', name: 'Writing', href: '/writing', icon: FiBookOpen },
   { id: 'contact', name: 'Contact', href: '/contact', icon: EnvelopeIcon },
 ];
 

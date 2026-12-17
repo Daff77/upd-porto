@@ -41,7 +41,7 @@ export const ProjectsPage: React.FC = () => {
           Work, prototypes &amp; experiments
         </h1>
         <p className="text-base sm:text-lg leading-relaxed text-text-secondary dark:text-dark-text-secondary max-w-[64ch]">
-          Projects I&apos;ve built, prototyped, or explored, from full-stack mobile apps to backend tooling and video processing. Each one is labelled honestly: some are working builds, others are concepts, explorations, or learning experiments.
+          Explore mobile apps, web prototypes, camera services and machine learning experiments. Open a featured project for a screen tour and a closer look at the architecture.
         </p>
         </header>
       </div>
@@ -53,7 +53,7 @@ export const ProjectsPage: React.FC = () => {
         className="rise-in flex flex-wrap items-center gap-2 pb-4 border-b border-border-subtle dark:border-dark-border-subtle"
         style={{ '--n': 1 } as React.CSSProperties}
       >
-        {PROJECT_FILTERS.map((filter) => {
+        {PROJECT_FILTERS.filter(filter => countFor(filter.id) > 0).map((filter) => {
           const active = selectedFilter === filter.id;
           const count = countFor(filter.id);
           return (
