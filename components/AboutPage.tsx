@@ -8,7 +8,6 @@ import {
   EXPERIENCES,
   EDUCATION,
   CREDENTIALS,
-  CERTIFICATES,
 } from '../constants';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { SectionHeading } from './ui/SectionHeading';
@@ -18,6 +17,7 @@ import { SkillsMatrix } from './SkillsMatrix';
 import { Timeline } from './Timeline';
 import { GitHubContributionsGraph } from './GitHubContributionsGraph';
 import { ContactBand } from './ContactBand';
+import { CertificateGallery } from './CertificateGallery';
 
 export const AboutPage: React.FC = () => {
   usePageMeta(
@@ -220,34 +220,7 @@ export const AboutPage: React.FC = () => {
         </section>
       )}
 
-      <section id="certificates" aria-labelledby="certificates-heading" className="scroll-mt-8">
-        <SectionHeading id="certificates-heading" title="Selected certificates" />
-        <ul className="divide-y divide-border-subtle dark:divide-dark-border-subtle">
-          {CERTIFICATES.map(({ title, issuer, date, file, verification }) => (
-            <li key={file} className="space-y-1 py-4">
-              <h3 className="font-medium">
-                <a href={`/certificates/${file}.pdf`} target="_blank" rel="noopener noreferrer"
-                  className="underline-offset-4 hover:underline">
-                  {title} <span aria-hidden="true" className="text-sm opacity-60">↗</span>
-                  <span className="sr-only"> (PDF)</span>
-                </a>
-              </h3>
-              <p className="text-sm text-text-secondary dark:text-dark-text-secondary">
-                {issuer} &middot; <time dateTime={date}>{new Date(date).toLocaleDateString('en-GB', {
-                  month: 'short', year: 'numeric', timeZone: 'UTC',
-                })}</time>
-                {verification && (
-                  <a href={`https://www.dicoding.com/certificates/${verification}`} target="_blank" rel="noopener noreferrer"
-                    aria-label={`Verify ${title} on Dicoding`}
-                    className="ml-3 underline underline-offset-4 hover:text-text-primary dark:hover:text-dark-text-primary">
-                    Verify
-                  </a>
-                )}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <CertificateGallery />
 
       {/* Education */}
       <Reveal as="section" aria-labelledby="education-heading" className="space-y-8">

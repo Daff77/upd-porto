@@ -214,7 +214,7 @@ const AppContent: React.FC = () => {
       const target = e.event.target;
       const isInteractive =
         target instanceof Element &&
-        Boolean(target.closest('dialog, input, textarea, select, label, button, a, [role="button"]'));
+        Boolean(target.closest('dialog, input, textarea, select, label, button, a, [role="button"], [aria-roledescription="carousel"]'));
 
       swipeStartAllowedRef.current = withinMiddle && !isInteractive;
     },

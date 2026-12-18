@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useSwipeable } from 'react-swipeable';
 import {
   FiChevronLeft,
   FiChevronRight,
@@ -18,12 +19,18 @@ export function ProjectMediaViewer({
   index,
   onSelect,
   tour,
+  imageActions,
+  viewerLabel = 'Screenshot viewer',
+  showControls = true,
   children,
 }: {
   slides: ProjectMedia[];
   index: number;
   onSelect: (index: number) => void;
   tour?: string;
+  imageActions?: React.ReactNode;
+  viewerLabel?: string;
+  showControls?: boolean;
   children: (open: () => void) => React.ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -52,32 +59,40 @@ export function ProjectMediaViewer({
     onSelect((index + delta + slides.length) % slides.length);
   }
 
+  const swipe = useSwipeable({
+    delta: 45,
+    onSwipedLeft: () => { if (!zoom) step(1); },
+    onSwipedRight: () => { if (!zoom) step(-1); },
+  });
+
   return (
     <>
       {children(() => setMode('image'))}
-      <div className="flex flex-wrap items-center justify-center gap-x-5 text-sm font-medium">
-        {tour && (
+      {showControls && (
+        <div className="flex flex-wrap items-center justify-center gap-x-5 text-sm font-medium">
+          {tour && (
+            <button
+              type="button"
+              onClick={() => setMode('video')}
+              className="inline-flex min-h-11 items-center gap-2 hover:underline"
+            >
+              <FiPlayCircle aria-hidden="true" /> Watch screen tour
+            </button>
+          )}
           <button
             type="button"
-            onClick={() => setMode('video')}
+            onClick={() => setMode('image')}
             className="inline-flex min-h-11 items-center gap-2 hover:underline"
           >
-            <FiPlayCircle aria-hidden="true" /> Watch screen tour
+            <FiMaximize2 aria-hidden="true" /> Full screen
           </button>
-        )}
-        <button
-          type="button"
-          onClick={() => setMode('image')}
-          className="inline-flex min-h-11 items-center gap-2 hover:underline"
-        >
-          <FiMaximize2 aria-hidden="true" /> Full screen
-        </button>
-      </div>
+        </div>
+      )}
       {mode &&
         createPortal(
           <dialog
             ref={dialog}
-            aria-label={mode === 'video' ? 'Video tour of project screenshots' : 'Screenshot viewer'}
+            aria-label={mode === 'video' ? 'Video tour of project screenshots' : viewerLabel}
             data-lenis-prevent
             className="m-auto h-[100dvh] max-h-none w-full max-w-none bg-neutral-950 text-white backdrop:bg-black"
             onCancel={(e) => {
@@ -123,6 +138,7 @@ export function ProjectMediaViewer({
               ) : (
                 <>
                   <div
+                    {...swipe}
                     key={slide.src}
                     className="min-h-0 flex-1 overflow-auto overscroll-contain"
                     tabIndex={zoom ? 0 : -1}
@@ -138,6 +154,7 @@ export function ProjectMediaViewer({
                       }
                     />
                   </div>
+                  {imageActions}
                   <div className="flex items-center justify-center gap-5">
                     <button
                       type="button"

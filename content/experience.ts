@@ -55,6 +55,7 @@ export const CERTIFICATES = [
   { title: 'Data Visualization Fundamentals', issuer: 'Dicoding', date: '2025-04-11', file: 'data-visualization', verification: 'ERZREJE9MXYV' },
   { title: 'AI Fundamentals', issuer: 'Dicoding', date: '2025-04-08', file: 'ai', verification: 'MEPJQGELLX3V' },
   { title: 'Data Science Fundamentals', issuer: 'Dicoding', date: '2025-04-08', file: 'data-science', verification: 'NVP75EKNVXR0' },
+  { title: 'Software Division Member', issuer: 'SPARK Community', date: '2025', file: 'spark-software', image: true },
 ];
 
 export const EDUCATION: EducationItem[] = [
