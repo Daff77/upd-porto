@@ -8,6 +8,7 @@ import { Reveal } from './ui/Reveal';
 import { ProjectCard } from './ProjectCard';
 import { DeveloperCard } from './DeveloperCard';
 import { SkillsMatrix } from './SkillsMatrix';
+import { CertificateGallery } from './CertificateGallery';
 import { GitHubContributionsGraph } from './GitHubContributionsGraph';
 import { ContactBand } from './ContactBand';
 import { NotesList } from './WritingPage';
@@ -211,6 +212,8 @@ export const HomePage: React.FC = () => {
 
         <SkillsMatrix compact />
       </section>
+
+        <CertificateGallery />
 
       <section aria-labelledby="notes-heading">
         <SectionHeading id="notes-heading" title="Engineering notes"
