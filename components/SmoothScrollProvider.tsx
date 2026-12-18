@@ -15,6 +15,11 @@ export const SmoothScrollToTop: React.FC<{ pathname: string; scrollY?: number }>
   const lenis = useLenis();
 
   useLayoutEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) {
+      target.scrollIntoView({ behavior: 'instant' });
+      return;
+    }
     if (lenis) {
       lenis.scrollTo(scrollY, { immediate: true });
     } else {

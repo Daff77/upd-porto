@@ -37,6 +37,13 @@ export const Timeline: React.FC<TimelineProps> = ({ items }) => {
           <p className="max-w-[60ch] text-sm leading-relaxed text-text-secondary dark:text-dark-text-secondary">
             {item.description}
           </p>
+          {item.certificate && (
+            <a href={item.certificate} target="_blank" rel="noopener noreferrer"
+              aria-label={`View certificate for ${item.organization}`}
+              className="inline-block text-sm underline decoration-current/30 underline-offset-4 hover:decoration-accent">
+              View certificate <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </li>
       ))}
     </ol>

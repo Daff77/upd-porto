@@ -20,7 +20,7 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/daffadf/',
   photoUrl: profilePhoto,
   cvUrl: '/Daffa-Danendra-Fairuzza-CV.pdf',
-  updated: '2026-12-17',
+  updated: '2026-12-18',
 };
 
 export const CURRENT_FOCUS = [

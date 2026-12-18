@@ -11,6 +11,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: 'spark',
+    certificate: '/certificates/spark-software.png',
     organization: 'SPARK Community',
     role: 'Software Division',
     type: 'Community',
@@ -45,6 +46,15 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const CREDENTIALS: { title: string; issuer: string; year: string; url?: string }[] = [
   { title: 'Silver medal · RAPID-MIND, World Youth Invention and Innovation Award', issuer: 'University Social Sciences · IYSA and Universitas Brawijaya', year: '2026', url: '/project/rapidmind' },
+];
+
+export const CERTIFICATES = [
+  { title: 'Gemini Certified Student (University)', issuer: 'Google for Education', date: '2026-09-19', file: 'gemini-university' },
+  { title: 'Getting Started with Python', issuer: 'Dicoding', date: '2025-04-11', file: 'python', verification: 'RVZKWJWM4ZD5' },
+  { title: 'SQL Fundamentals', issuer: 'Dicoding', date: '2025-04-11', file: 'sql', verification: '07Z63E3LYZQR' },
+  { title: 'Data Visualization Fundamentals', issuer: 'Dicoding', date: '2025-04-11', file: 'data-visualization', verification: 'ERZREJE9MXYV' },
+  { title: 'AI Fundamentals', issuer: 'Dicoding', date: '2025-04-08', file: 'ai', verification: 'MEPJQGELLX3V' },
+  { title: 'Data Science Fundamentals', issuer: 'Dicoding', date: '2025-04-08', file: 'data-science', verification: 'NVP75EKNVXR0' },
 ];
 
 export const EDUCATION: EducationItem[] = [

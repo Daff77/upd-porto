@@ -83,6 +83,7 @@ export interface SkillGroup {
 }
 
 export interface ExperienceItem {
+  certificate?: string;
   id: string;
   organization: string;
   role: string;
